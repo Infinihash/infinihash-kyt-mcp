@@ -6,7 +6,7 @@ so any MCP-compatible agent (Claude Desktop, Cursor, automation pipelines)
 can screen wallets, open compliance cases, and generate SAR drafts without
 writing any HTTP glue.
 
-Tool surface (v0.1.4):
+Tool surface (v0.1.5):
   kyt_screen_wallet      — screen a wallet address against OFAC + risk labels
   kyt_lookup_intel       — get all known intel labels for an address
   kyt_recent_screenings  — list recent screenings for your org
@@ -282,9 +282,9 @@ TOOLS = [
         name="kyt_generate_sar",
         description=(
             "Generate a FinCEN-aligned Suspicious Activity Report draft for a case. "
-            "Returns the SAR as plain text ready for review and submission via the BSA "
-            "E-Filing System. Compliance Officer remains responsible for review + "
-            "filing — this is decision-support, not auto-filing."
+            "Returns a JSON draft whose fields follow the FinCEN SAR schema, for review. "
+            "Your compliance officer completes, reviews and files it through BSA "
+            "E-Filing. This tool never files."
         ),
         inputSchema={
             "type": "object",
@@ -372,8 +372,8 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
 
         elif name == "kyt_generate_sar":
             case_id = arguments["case_id"]
-            # /cases/{id}/sar returns text/plain SAR draft
-            result = await _request("GET", f"/cases/{quote(case_id, safe='')}/sar")
+            # /sar is a PDF; the JSON export is the readable draft.
+            result = await _request("GET", f"/cases/{quote(case_id, safe='')}/sar/fincen-json")
             return _ok(result)
 
         elif name == "kyt_stats":
