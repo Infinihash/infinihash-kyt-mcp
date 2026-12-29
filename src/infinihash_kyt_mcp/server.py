@@ -6,7 +6,7 @@ so any MCP-compatible agent (Claude Desktop, Cursor, automation pipelines)
 can screen wallets, open compliance cases, and generate SAR drafts without
 writing any HTTP glue.
 
-Tool surface (v0.1.3):
+Tool surface (v0.1.4):
   kyt_screen_wallet      — screen a wallet address against OFAC + risk labels
   kyt_lookup_intel       — get all known intel labels for an address
   kyt_recent_screenings  — list recent screenings for your org
@@ -80,10 +80,6 @@ def _ok(data: Any) -> list[TextContent]:
     if isinstance(data, str):
         return [TextContent(type="text", text=data)]
     return [TextContent(type="text", text=json.dumps(data, indent=2, default=str))]
-
-
-def _err(msg: str) -> list[TextContent]:
-    return [TextContent(type="text", text=f"Error: {msg}")]
 
 
 # ── Screening response mapping ────────────────────────────────────────────────
@@ -389,13 +385,13 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
             return _ok(result)
 
         else:
-            return _err(f"Unknown tool: {name}")
+            raise ValueError(f"Unknown tool: {name}")
 
+    # Raise, do not return, so the MCP result carries isError=true and an agent
+    # cannot mistake a failed screen for an answer.
     except httpx.HTTPStatusError as e:
         body = e.response.text[:400] if e.response is not None else ""
-        return _err(f"HTTP {e.response.status_code}: {body}")
-    except Exception as e:
-        return _err(str(e))
+        raise RuntimeError(f"HTTP {e.response.status_code}: {body}") from e
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
