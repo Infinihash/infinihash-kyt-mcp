@@ -81,7 +81,7 @@ What labels do we have on 0x... — quick check, no full screen.
 
 ## Why KYT over alternatives
 
-- **Published pricing** — Free $0 (100 screenings/mo), Starter $49/mo (400 screenings), Pro $199/mo (2,400 screenings); $0.15 per screening over the included amount on Starter and Pro. Enterprise: contact us
+- **Published pricing** — Free $0 (100 screenings/mo), Starter $49/mo (400 screenings), Pro $199/mo (2,400 screenings). Starter stops at its limit; Pro charges $0.15 per extra screening. Enterprise: contact us
 - **Source transparency** — every label tiered (T1 OFAC, T2 threat intel, T3 on-chain, T4 community) and source-attributed at [/trust](https://kyt.infinihash.com/kyt/trust)
 - **Self-serve** — create an API key from the dashboard, no procurement cycle
 
