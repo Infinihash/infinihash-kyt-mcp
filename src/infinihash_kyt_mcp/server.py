@@ -156,7 +156,7 @@ TOOLS = [
             "Screen a single wallet address against OFAC SDN, stablecoin freezes, "
             "ScamSniffer threat intel, and community-reviewed labels (current counts: "
             "GET /api/v1/coverage). Returns a "
-            "0-100 risk score, matched signals, exposure breakdown, an AI-generated "
+            "0-100 risk score, matched signals, exposure breakdown, a written "
             "investigation summary, a verdict (clean / flagged / indeterminate / "
             "incomplete) and a recommended action (allow / review / block_investigate / "
             "block_report). "
